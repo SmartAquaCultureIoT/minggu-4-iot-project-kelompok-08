@@ -1,0 +1,41 @@
+name: lab03-edge-gateway
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: local-broker
+    ports:
+      - "127.0.0.1:${MQTT_HOST_PORT:-1883}:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+    restart: unless-stopped
+
+  simulator:
+    image: lab03-edge-gateway:latest
+    pull_policy: never  # memakai image hasil build layanan gateway-bridge
+    container_name: sensor-simulator
+    command: ["python", "simulated_sender.py", "--mode", "tcp", "--host", "0.0.0.0"]
+    restart: unless-stopped
+
+  gateway-bridge:
+    build: .
+    image: lab03-edge-gateway:latest
+    container_name: gateway-bridge
+    environment:
+      # Bawaan: simulator. ESP32 di Mac: socket://host.docker.internal:7000
+      SERIAL_PORT: ${SERIAL_PORT:-socket://simulator:7000}
+      MQTT_HOST: mosquitto
+      DATA_DIR: /app/data
+      TZ: WIB-7
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - mosquitto
+      - simulator
+    restart: unless-stopped
+
+volumes:
+  mosquitto-data:

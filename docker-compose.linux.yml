@@ -1,0 +1,16 @@
+# Khusus Linux / Raspberry Pi dengan ESP32 fisik (TIDAK untuk macOS):
+#   HOST_UID=$(id -u) docker compose -f docker-compose.yml -f docker-compose.linux.yml up -d --build
+# Perangkat harus sudah tertancap saat kontainer dibuat. Seluruh /dev/ttyUSB* diizinkan
+# (major 188) agar kontainer tetap bisa membuka port setelah kabel dicabut-pasang.
+services:
+  gateway-bridge:
+    environment:
+      SERIAL_PORT: ${SERIAL_DEVICE:-/dev/ttyUSB0}
+    user: "${HOST_UID:-1000}"
+    group_add:
+      - "${DIALOUT_GID:-20}"
+    volumes:
+      - /dev:/dev
+    device_cgroup_rules:
+      - "c 188:* rmw"
+      - "c 166:* rmw"

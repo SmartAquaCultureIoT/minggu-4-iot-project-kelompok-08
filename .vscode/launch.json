@@ -1,0 +1,94 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Simulator",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/simulated_sender.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "2. Gateway (simulator)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/gateway_service.py",
+      "args": [
+        "--port",
+        "/tmp/ttyIoT"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "3. Gateway (ESP32 USB)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/gateway_service.py",
+      "args": [
+        "--port",
+        "auto"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "4. Benchmark",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/benchmark_serialization.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "5. Baca arsip CBOR",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/baca_arsip.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "6. Simulator frame rusak",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/simulated_sender.py",
+      "args": [
+        "--corrupt-rate",
+        "0.3"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "7. Jembatan serial untuk Docker",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/serial_tcp_bridge.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Simulator + Gateway",
+      "stopAll": true,
+      "configurations": [
+        "1. Simulator",
+        "2. Gateway (simulator)"
+      ]
+    }
+  ]
+}

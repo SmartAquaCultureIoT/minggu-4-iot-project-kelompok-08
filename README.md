@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Lab-3 IoT: Edge Gateway, Serial Ingestion, Docker & Serialisasi
 
 Alur: `ESP32/simulator -> serial -> validasi JSON -> arsip CBOR + antrean SQLite (Protobuf) -> MQTT`
@@ -92,3 +93,6 @@ Uji framing error: konfigurasi **6. Simulator frame rusak** + **2. Gateway (simu
 - `command not found: python`: aktifkan venv (`source .venv/bin/activate`).
 - Port ESP32 *busy*: tutup Serial Monitor atau program lain.
 - Port 1883 terpakai: `MQTT_HOST_PORT=1884 docker compose up -d` (gateway lokal: `MQTT_PORT=1884`).
+=======
+# minggu-4-iot-project-kelompok-08
+>>>>>>> 19efd62a5c18e310bcf02bf6776b0a7e1b7fccc8
